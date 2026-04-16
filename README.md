@@ -1,40 +1,69 @@
 # rebassed-dl
 
-A Rust-based CLI tool for users with valid access to Rebassed.com to download available releases and manage simple download workflows.
+CLI tool for searching and downloading tracks from Rebassed.com with basic tagging and file organization.
 
 ## Disclaimer
-This project is not affiliated with, endorsed by, or associated with Rebassed.com or any related service.
 
-It is provided for independent use only.
+This project is not affiliated with Rebassed.com.
 
-## Legal and responsibility notice
-By using this tool, you agree that:
+Use at your own responsibility and only where you have the right to access content.
 
-- You will comply with all applicable laws and Rebassed.com terms of service
-- You will only access content you are authorized to use
-- You are fully responsible for any consequences of your usage
+## What it does
 
-## Usage notes
-This tool is intended to simplify manual download workflows for personal use.
+- Prompts you for a search term (artist or track)
+- Shows matching results in a selectable list
+- Downloads the selected track
+- Saves it locally with metadata
+- Repeats until you exit
 
-Users must be aware that:
-- All content remains the property of its original copyright holders (including artists)
-- Usage of downloaded content is entirely the user's responsibility
-- Automated, high-frequency, or abusive request patterns may result in restrictions
+Exit by typing `quit` or `exit`.
+
+## Features
+
+- Interactive search using Rebassed API
+- Arrow-key selection menu
+- Streaming download with progress bar
+- Automatic folder structure:
+artist/album/track.mp3
+
+- ID3 tagging (title, artist, album)
+- Cover art embedding when available
+- Filename sanitization for safe saving
+
+## Technical details
+
+Built with:
+- `reqwest` for HTTP requests
+- `dialoguer` for prompts and selection UI
+- `indicatif` for download progress
+- `colored` for terminal output
+- `id3` for metadata tagging
+
+## Behavior
+
+- Keeps running in a loop until explicitly exited
+- Handles network/API errors without crashing
+- Falls back if image download fails
+- Continues on non-fatal metadata errors
+
+## Requirements
+
+- Internet connection
+- Access to Rebassed.com content
+- Permission to write files in the working directory
 
 ## No warranty
-This software is provided "as is", without warranty of any kind.
 
-The authors are not responsible for:
-- Account restrictions or bans
-- Data loss
-- Third-party actions or enforcement
+Provided “as is” with no guarantees.
 
-## Overview
-rebassed-dl is a command-line utility focused on:
-- Fast and repeatable download workflows
-- Simple interaction with available releases
-- Lightweight Rust-based performance
+No responsibility is taken for:
+- Account restrictions
+- Data loss or corrupted files
+- Third-party service changes or failures
 
-## Key constraint
-Requires valid Rebassed.com access to function.
+## Legal
+
+By using this tool, you agree that:
+- You will follow applicable laws and platform rules
+- You only download content you are allowed to access
+- You are responsible for how you use the output
